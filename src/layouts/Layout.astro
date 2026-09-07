@@ -122,21 +122,27 @@ const ogImageURL = new URL('/og-image.png', Astro.site);
 			// SCROLL REVEAL (portfolio, project pages)
 			const reveals = document.querySelectorAll(".reveal");
 			if (reveals.length) {
-				const observer = new IntersectionObserver(
-					(entries) => {
-						entries.forEach((entry) => {
-							if (entry.isIntersecting) {
-								setTimeout(
-									() => entry.target.classList.add("visible"),
-									60,
-								);
-								observer.unobserve(entry.target);
-							}
-						});
-					},
-					{ threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
-				);
-				reveals.forEach((el) => observer.observe(el));
+				reveals.forEach((el) => {
+					// threshold 0.1 (10% of element) is unreachable when the
+					// element is taller than ~10x the viewport (e.g. long case
+					// studies). Use threshold 0 so reveal always fires once any
+					// part of the element enters the viewport.
+					const observer = new IntersectionObserver(
+						(entries) => {
+							entries.forEach((entry) => {
+								if (entry.isIntersecting) {
+									setTimeout(
+										() => entry.target.classList.add("visible"),
+										60,
+									);
+									observer.unobserve(entry.target);
+								}
+							});
+						},
+						{ threshold: 0, rootMargin: "0px 0px -40px 0px" },
+					);
+					observer.observe(el);
+				});
 			}
 		</script>
 	</body>
