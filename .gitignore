@@ -31,3 +31,6 @@ pnpm-debug.log*
 
 # graphify output
 graphify-out/
+
+# Strix security scan output
+strix_runs/
