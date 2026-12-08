@@ -20,66 +20,57 @@ const isSubpage = variant === 'subpage';
 
 const links = [
   { href: isHome ? '#about' : '/#about', label: 'About' },
-  { href: isHome ? '#skills' : '/#skills', label: 'Skills' },
-  { href: isHome ? '#experience' : '/#experience', label: 'Experience' },
-  { href: '/portfolio', label: 'Portfolio', active: activePath === '/portfolio' },
+  { href: '/portfolio', label: 'Work', active: activePath === '/portfolio' },
   { href: '/resume', label: 'CV', active: activePath === '/resume' },
   { href: '/articles', label: 'Articles', active: activePath === '/articles' },
   { href: isHome ? '#contact' : '/#contact', label: 'Contact' },
 ];
 ---
 
-<header class="sticky top-3 z-50 px-3 md:top-4 md:px-6">
-  <div class="relative mx-auto max-w-5xl">
-    <nav
-      class="flex items-center justify-between gap-3 rounded-2xl border-2 border-ink bg-white/75 px-4 py-2.5 shadow-brutal backdrop-blur-xl backdrop-saturate-150 md:px-5"
-    >
-      <a href="/" class="nav-logo shrink-0">MAS<span>.</span>MUH</a>
+<header class="topbar">
+  <div class="topbar-wrap">
+    <a href="/" class="nav-logo">MAS<span>.</span>MUH</a>
 
-      {isSubpage ? (
-        <a
-          href={backHref}
-          class="inline-flex items-center gap-1.5 text-sm font-bold text-ink-soft transition-colors hover:text-accent-deep"
-        >
-          <i class="bi bi-arrow-left"></i>
-          {backText}
-        </a>
-      ) : (
-        <ul class="hidden items-center gap-0.5 lg:flex">
-          {links.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                class={`inline-flex items-center rounded-xl border-2 border-transparent px-3 py-1.5 text-sm font-semibold text-ink-soft transition-all hover:border-ink hover:bg-white hover:shadow-brutal-sm ${
-                  link.active ? 'border-ink bg-white text-ink shadow-brutal-sm' : ''
-                }`}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+    {isSubpage ? (
+      <a href={backHref} class="nav-back">
+        <i class="bi bi-arrow-left"></i>
+        {backText}
+      </a>
+    ) : (
+      <nav class="topbar-nav" aria-label="Main">
+        {links.map((link) => (
+          <a href={link.href} class={link.active ? 'active' : ''}>{link.label}</a>
+        ))}
+      </nav>
+    )}
+
+    <div class="nav-right">
+      <button
+        class="theme-toggle"
+        id="themeToggle"
+        aria-label="Toggle theme"
+        title="Toggle light/dark mode"
+      >
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+      {!isSubpage && (
+        <div class="nav-status hidden md:flex">
+          <div class="status-dot"></div>
+          {statusText}
+        </div>
       )}
-
-      <div class="nav-right">
-        {!isSubpage && (
-          <div class="nav-status hidden md:flex">
-            <div class="status-dot"></div>
-            {statusText}
-          </div>
-        )}
-        <a
-          href={isHome ? '#contact' : '/#contact'}
-          class="btn-brutal btn-accent hidden !px-4 !py-2 !text-sm lg:inline-flex"
-        >
-          Let's Talk
-          <i class="bi bi-arrow-up-right"></i>
-        </a>
-        <button class="nav-hamburger lg:hidden" id="navHamburger" aria-label="Open menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </nav>
+      <a
+        href={isHome ? '#contact' : '/#contact'}
+        class="btn btn-primary btn-sm hidden lg:inline-flex"
+      >
+        Let's Talk
+        <i class="bi bi-arrow-up-right"></i>
+      </a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -89,29 +80,31 @@ const links = [
     <a href="/" class="nav-logo">MAS<span>.</span>MUH</a>
     <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">✕</button>
   </div>
+  <button
+    class="theme-toggle"
+    id="mobileThemeToggle"
+    aria-label="Toggle theme"
+    title="Toggle light/dark mode"
+    style="align-self: flex-end; margin-bottom: 1rem;"
+  >
+    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+  </button>
   <ul class="mobile-nav-links">
     <li><a href="/">Home</a></li>
     <li><a href="/#about">About</a></li>
-    <li><a href="/#skills">Skills</a></li>
-    <li><a href="/#experience">Experience</a></li>
     <li>
-      <a href="/portfolio" class={activePath === '/portfolio' ? 'active-link' : ''}>Portfolio</a>
+      <a href="/portfolio" class={activePath === '/portfolio' ? 'active-link' : ''}>Work</a>
     </li>
     <li>
       <a href="/resume" class={activePath === '/resume' ? 'active-link' : ''}>CV</a>
     </li>
     <li>
-      <a href="/security" class={activePath === '/security' ? 'active-link' : ''}>Security</a>
-    </li>
-    <li>
       <a href="/articles" class={activePath === '/articles' ? 'active-link' : ''}>Articles</a>
-    </li>
-    <li>
-      <a href="/uses" class={activePath === '/uses' ? 'active-link' : ''}>Uses</a>
     </li>
     <li><a href="/#contact">Contact</a></li>
   </ul>
-  <a href={isHome ? '#contact' : '/#contact'} class="btn-brutal btn-accent w-full !py-3 mt-4">
+  <a href={isHome ? '#contact' : '/#contact'} class="btn btn-primary w-full mt-4">
     Let's Talk
   </a>
   {!isSubpage && (

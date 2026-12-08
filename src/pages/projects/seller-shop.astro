@@ -34,9 +34,42 @@ import Footer from "../../components/Footer.astro";
       <span class="cs-stack-pill">Midtrans</span>
       <span class="cs-stack-pill">Shipper</span>
       <span class="cs-stack-pill">JWT Auth</span>
-      <span class="cs-stack-pill">Docker + K8s</span>
+      <span class="cs-stack-pill">Docker</span>
     </div>
   </header>
+
+  <section class="cs-section">
+    <div class="cs-section-label">
+      <span class="cs-section-label-num">00</span>
+      <span class="cs-section-label-text">Scope &amp; Ownership</span>
+      <span class="cs-section-label-line"></span>
+    </div>
+    <div class="cs-scope-grid">
+      <div class="cs-scope-card my-scope">
+        <div class="cs-scope-header">
+          <span class="cs-scope-badge">Mine</span>
+          <span class="cs-scope-title">Backend Engineering</span>
+        </div>
+        <ul class="cs-scope-list">
+          <li>Service design on .NET 6 Clean Architecture (<code>core_domain</code>, <code>core_application</code>, <code>infrastructure</code>) plus Go-Chi payment &amp; shipping services.</li>
+          <li>Payment integration: Xendit/Midtrans webhooks, disbursement, fee rules, balance and settlement logic.</li>
+          <li>Async workers: invoice settlement, AWB updates, approval expiry (NCrontab).</li>
+          <li>API security: JWT Bearer, Basic Auth, request validation and per-endpoint authorization.</li>
+        </ul>
+      </div>
+      <div class="cs-scope-card team-scope">
+        <div class="cs-scope-header">
+          <span class="cs-scope-badge">Team</span>
+          <span class="cs-scope-title">Delivery &amp; Operations</span>
+        </div>
+        <ul class="cs-scope-list">
+          <li>DevOps: GitLab CI pipeline, Kaniko image builds, cluster deployment and environment provisioning.</li>
+          <li>Frontend: seller backoffice and storefront UI.</li>
+          <li>QA/UAT: business-flow validation with the client operations team.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <section class="cs-section">
     <div class="cs-section-label">
@@ -133,6 +166,24 @@ import Footer from "../../components/Footer.astro";
         </div>
       </div>
     </div>
+
+    <div class="cs-terminal">
+      <div class="cs-terminal-bar">
+        <span class="cs-term-dot r"></span>
+        <span class="cs-term-dot y"></span>
+        <span class="cs-term-dot g"></span>
+        <span class="cs-terminal-title">runtime-log — payment-service (Go-Chi)</span>
+      </div>
+      <div class="cs-terminal-body">
+        <div><span class="cs-term-prompt">service:payment$</span> <span class="cs-term-cmd">./payment-service --env=production</span></div>
+        <div class="cs-term-dim">[2022-04-12 10:45:01.102] [INFO]  Initializing Go-Chi HTTP router on :5020 (gzip compression lv=5)</div>
+        <div class="cs-term-dim">[2022-04-12 10:45:01.144] [INFO]  Xendit webhook listener registered at /api/v1/callbacks/xendit</div>
+        <div><span class="cs-term-ok">[OK]</span>   MongoDB connected: 12 collections mounted, connection pool max=100</div>
+        <div class="cs-term-info">[HTTP] POST /api/v1/checkout/invoice - 200 OK (duration: 38ms, bytes: 1420)</div>
+        <div><span class="cs-term-ok">[OK]</span>   Disbursement batch queued: 48 sellers, total Rp 1.240.500.000</div>
+        <div class="cs-term-dim">[2022-04-12 10:45:15.890] [INFO]  NCrontab worker 'InvoiceSettlement' completed in 420ms (0 errors)</div>
+      </div>
+    </div>
   </section>
 
   <section class="cs-section">
@@ -156,7 +207,7 @@ import Footer from "../../components/Footer.astro";
           <tr><td class="cs-layer">Auth</td><td class="cs-tech">JWT Bearer + Basic Auth</td></tr>
           <tr><td class="cs-layer">Background Jobs</td><td class="cs-tech">NCrontab Workers (Invoice Settlement, AWB, Approval)</td></tr>
           <tr><td class="cs-layer">Monitoring</td><td class="cs-tech">Elastic APM + Logrus</td></tr>
-          <tr><td class="cs-layer">Infrastructure</td><td class="cs-tech">Docker + Kubernetes (GKE) + ArgoCD</td></tr>
+          <tr><td class="cs-layer">Infrastructure Prep</td><td class="cs-tech">Docker Container Packaging (Platform managed by DevOps team)</td></tr>
         </tbody>
       </table>
     </div>

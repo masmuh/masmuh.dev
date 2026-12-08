@@ -33,8 +33,42 @@ import Footer from "../../components/Footer.astro";
       <span class="cs-stack-pill">FluentValidation</span>
       <span class="cs-stack-pill">Swagger</span>
       <span class="cs-stack-pill">Rate Limiting</span>
+      <span class="cs-stack-pill">Docker</span>
     </div>
   </header>
+
+  <section class="cs-section">
+    <div class="cs-section-label">
+      <span class="cs-section-label-num">00</span>
+      <span class="cs-section-label-text">Scope &amp; Ownership</span>
+      <span class="cs-section-label-line"></span>
+    </div>
+    <div class="cs-scope-grid">
+      <div class="cs-scope-card my-scope">
+        <div class="cs-scope-header">
+          <span class="cs-scope-badge">Mine</span>
+          <span class="cs-scope-title">Backend &amp; Identity</span>
+        </div>
+        <ul class="cs-scope-list">
+          <li>Identity platform: custom ASP.NET Core Identity provider backed by MongoDB, with cookie-based session persistence.</li>
+          <li>Google OAuth2 single sign-on integration and internal identity consistency across Website &amp; Backpanel endpoints.</li>
+          <li>Anti-abuse layer: AspNetCoreRateLimit rules on auth endpoints (credential-stuffing / brute-force defense) and request validation.</li>
+          <li>Modular monolith structure (<code>core_domain</code>, <code>core_application</code>, <code>endpoints</code>) with AutoMapper DTO contracts and Swagger docs.</li>
+        </ul>
+      </div>
+      <div class="cs-scope-card team-scope">
+        <div class="cs-scope-header">
+          <span class="cs-scope-badge">Team</span>
+          <span class="cs-scope-title">Delivery &amp; Operations</span>
+        </div>
+        <ul class="cs-scope-list">
+          <li>DevOps: CI/CD pipeline, container deployment, and environment provisioning.</li>
+          <li>Frontend: customer portal UI (Razor) and backpanel admin interface.</li>
+          <li>Brand Operations: loyalty program rules, marketing campaign flows, and content.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <section class="cs-section">
     <div class="cs-section-label">
@@ -130,6 +164,25 @@ import Footer from "../../components/Footer.astro";
         </div>
       </div>
     </div>
+
+    <div class="cs-terminal">
+      <div class="cs-terminal-bar">
+        <span class="cs-term-dot r"></span>
+        <span class="cs-term-dot y"></span>
+        <span class="cs-term-dot g"></span>
+        <span class="cs-terminal-title">runtime-log — porta-glow.api (.NET 6)</span>
+      </div>
+      <div class="cs-terminal-body">
+        <div><span class="cs-term-prompt">porta@srv-web:~$</span> <span class="cs-term-cmd">dotnet PortaGlow.Api.dll --urls http://0.0.0.0:5000</span></div>
+        <div class="cs-term-dim">[10:30:01 INF] Starting porta-glow.api on http://0.0.0.0:5000</div>
+        <div class="cs-term-dim">[10:30:01 INF] AspNetCoreRateLimit loaded: /api/auth/* (2 req/10s), /api/* (100 req/min)</div>
+        <div><span class="cs-term-ok">[OK]</span>   MongoDB connected (Identity + 7 collections), custom UserStore initialized</div>
+        <div class="cs-term-dim">[10:30:01 INF] Google OAuth middleware registered: /signin-google (callback)</div>
+        <div class="cs-term-info">[HTTP] POST /api/v1/auth/login - 200 OK (user: customer@msglow.id, duration: 28ms)</div>
+        <div class="cs-term-info">[HTTP] GET /signin-google?code=4/P7q... - 302 Found (OAuth flow complete)</div>
+        <div><span class="cs-term-ok">[OK]</span>   Rate limit triggered: IP 203.0.113.45 blocked on /api/auth/login (exceeded 2/10s)</div>
+      </div>
+    </div>
   </section>
 
   <section class="cs-section">
@@ -151,6 +204,7 @@ import Footer from "../../components/Footer.astro";
           <tr><td class="cs-layer">Validation</td><td class="cs-tech">FluentValidation 11.4.0</td></tr>
           <tr><td class="cs-layer">Mapping</td><td class="cs-tech">AutoMapper 12.0.0</td></tr>
           <tr><td class="cs-layer">Rate Limiting</td><td class="cs-tech">AspNetCoreRateLimit (2 req / 10s)</td></tr>
+          <tr><td class="cs-layer">Infrastructure Prep</td><td class="cs-tech">Docker Container Packaging (Platform managed by DevOps team)</td></tr>
           <tr><td class="cs-layer">ORM</td><td class="cs-tech">Custom MongoDBContext + Expression-to-SQL parser</td></tr>
         </tbody>
       </table>

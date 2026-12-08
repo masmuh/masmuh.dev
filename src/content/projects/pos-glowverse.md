@@ -5,7 +5,7 @@ date: "December 2022"
 category: "consulting"
 type: "POS System · Multi-tenant Inventory · Distributed Payments"
 description: "For MS Glow. 1-2M daily transactions. ~80% reduction in manual stock checks. Zero failures at peak load."
-stack: [".NET 6", "Golang", "MongoDB", "Xendit", "Docker", "Kubernetes"]
+stack: [".NET 6", "Golang", "MongoDB", "Xendit", "Docker"]
 icon: "🛒"
 thumbClass: "thumb-posglowverse"
 image: "/gallery/pos-glowverse.webp"

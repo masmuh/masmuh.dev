@@ -33,9 +33,42 @@ import Footer from "../../components/Footer.astro";
       <span class="cs-stack-pill">Xendit</span>
       <span class="cs-stack-pill">Twilio</span>
       <span class="cs-stack-pill">JWT Auth</span>
-      <span class="cs-stack-pill">Docker + K8s</span>
+      <span class="cs-stack-pill">Docker</span>
     </div>
   </header>
+
+  <section class="cs-section">
+    <div class="cs-section-label">
+      <span class="cs-section-label-num">00</span>
+      <span class="cs-section-label-text">Scope &amp; Ownership</span>
+      <span class="cs-section-label-line"></span>
+    </div>
+    <div class="cs-scope-grid">
+      <div class="cs-scope-card my-scope">
+        <div class="cs-scope-header">
+          <span class="cs-scope-badge">Mine</span>
+          <span class="cs-scope-title">Backend Engineering</span>
+        </div>
+        <ul class="cs-scope-list">
+          <li>Retail domain logic in .NET 6: <code>ShoppingCartOrder</code>, <code>Transaction</code>, <code>ScanProduct</code>, promo and bundle discount engine.</li>
+          <li>Go-Chi app-service for authentication, JWT handling, and high-IO gateway endpoints.</li>
+          <li>Callback controllers for Xendit payment, shipment status, and withdrawal events.</li>
+          <li><code>infrastructure.scheduler</code> worker: settlement, AWB updates, approval expiry, and stock sync jobs.</li>
+        </ul>
+      </div>
+      <div class="cs-scope-card team-scope">
+        <div class="cs-scope-header">
+          <span class="cs-scope-badge">Team</span>
+          <span class="cs-scope-title">Delivery &amp; Operations</span>
+        </div>
+        <ul class="cs-scope-list">
+          <li>DevOps: container packaging pipeline, deployment, and environment isolation.</li>
+          <li>Frontend: cashier UI, backoffice dashboard, and outlet device interfaces.</li>
+          <li>Rollout: outlet provisioning and operational training by the client ops team.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <section class="cs-section">
     <div class="cs-section-label">
@@ -82,6 +115,24 @@ import Footer from "../../components/Footer.astro";
         <div class="cs-arch-node cs-output"><div class="cs-arch-node-icon"></div><div class="cs-arch-node-label">MongoDB</div><div class="cs-arch-node-sub">Primary database</div></div>
       </div>
     </div>
+
+    <div class="cs-terminal">
+      <div class="cs-terminal-bar">
+        <span class="cs-term-dot r"></span>
+        <span class="cs-term-dot y"></span>
+        <span class="cs-term-dot g"></span>
+        <span class="cs-terminal-title">runtime-log — pos-core (.NET 6) + scheduler</span>
+      </div>
+      <div class="cs-terminal-body">
+        <div><span class="cs-term-prompt">pos@srv-01:~$</span> <span class="cs-term-cmd">dotnet POS.API.dll --urls http://0.0.0.0:8080</span></div>
+        <div class="cs-term-dim">[08:00:01 INF] POS.API started. 26 controllers mapped, 40+ application services loaded</div>
+        <div><span class="cs-term-ok">[OK]</span>   MongoDB (primary) + PostgreSQL + MySQL connection pools ready</div>
+        <div class="cs-term-info">[HTTP] POST /api/order/checkout - 200 OK (orderNo: POS-20221215-004821, duration: 42ms)</div>
+        <div><span class="cs-term-ok">[OK]</span>   Xendit callback verified: invoice INV-88213 paid, balance updated</div>
+        <div class="cs-term-warn">[WARN] Promo engine: bundle rule BR-09 applied, discount capped at maxRp</div>
+        <div class="cs-term-dim">[08:00:30 INF] NCrontab 'SyncStock' job finished: 12,480 SKUs reconciled, 0 conflict</div>
+      </div>
+    </div>
   </section>
 
   <section class="cs-section">
@@ -103,7 +154,7 @@ import Footer from "../../components/Footer.astro";
           <tr><td class="cs-layer">Auth</td><td class="cs-tech">JWT Bearer + Basic Auth + Bcrypt</td></tr>
           <tr><td class="cs-layer">Background Jobs</td><td class="cs-tech">NCrontab Workers (Settlement, AWB, Approval, Sync)</td></tr>
           <tr><td class="cs-layer">Monitoring</td><td class="cs-tech">Elastic APM + Logrus</td></tr>
-          <tr><td class="cs-layer">Infrastructure</td><td class="cs-tech">Docker + Kubernetes (GKE) + GitLab CI</td></tr>
+          <tr><td class="cs-layer">Infrastructure Prep</td><td class="cs-tech">Docker Container Packaging (Platform managed by DevOps team)</td></tr>
         </tbody>
       </table>
     </div>

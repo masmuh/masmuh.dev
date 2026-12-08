@@ -7,6 +7,7 @@ type: "Data Engineering · Backend Architecture"
 description: "For Bagong. Near-real-time C-level KPI dashboards. 5-min data refresh for critical metrics."
 stack: ["Go 1.23", "MongoDB", "ETL", "Cron"]
 icon: "📊"
+metrics: ["5-min refresh, critical KPIs", "Go 1.23 · MongoDB aggregation"]
 thumbClass: "thumb-oats"
 image: "/gallery/cxoreport.webp"
 ---

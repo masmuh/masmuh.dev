@@ -26,17 +26,22 @@ const parseProjectDate = (s) => {
   return { ts, ongoing };
 };
 
+const FLAGSHIPS = ["kano-pos", "hermes-agents", "cxoreport"];
+
 const projects = (await getCollection("projects")).sort((a, b) => {
   const pa = parseProjectDate(a.data.date);
   const pb = parseProjectDate(b.data.date);
   if (pa.ongoing !== pb.ongoing) return pa.ongoing ? -1 : 1;
   return pb.ts - pa.ts;
 });
+
+const flagships = FLAGSHIPS.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
+const archive = projects.filter((p) => !FLAGSHIPS.includes(p.id));
 ---
 
 <Layout
   title="Portfolio — Mas Muhammad"
-  description="Selected projects spanning enterprise architectures, distributed systems, and AI tooling — 28 systems built for Biogen, Sanofi, Shell, Sampoerna and more."
+  description="Three flagship case studies plus an archive of 30 more systems — enterprise architectures, distributed systems, and AI tooling built for Biogen, Sanofi, Shell, Sampoerna and more."
 >
   <Nav variant="subpage" backText="Back to Home" activePath="/portfolio" />
 
@@ -65,7 +70,57 @@ const projects = (await getCollection("projects")).sort((a, b) => {
       <span>Zero critical downtime</span>
     </div>
 
-    <div class="filter-bar mt-8 flex flex-wrap gap-2.5" role="tablist" aria-label="Filter projects">
+    <h2 class="mt-10 font-mono text-xs font-bold uppercase tracking-[0.2em] text-accent-deep">
+      // Flagships
+    </h2>
+    <div class="mt-6 grid grid-cols-1 gap-6">
+      {
+        flagships.map((project) => (
+          <a
+            href={`/projects/${project.id}`}
+            class="group grid grid-cols-1 overflow-hidden rounded-lg border border-ink/10 bg-bg-elevated shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg md:grid-cols-[260px_1fr]"
+          >
+            <div class="flex min-h-[140px] flex-col justify-between border-r border-ink/10 bg-bg-muted p-6 md:p-8">
+              <div class="text-4xl">{project.data.icon}</div>
+              <div class="mt-6 space-y-1.5">
+                {(project.data.metrics ?? []).map((metric) => (
+                  <div class="font-mono text-[0.7rem] font-bold uppercase tracking-[0.15em] text-ink-soft">
+                    {metric}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div class="flex flex-col p-6 md:p-8">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="font-mono text-[0.65rem] font-bold uppercase tracking-[0.15em] text-accent-deep">
+                  {project.data.type}
+                </span>
+                <span class="text-xs text-ink-mute">{project.data.client} · {project.data.date}</span>
+              </div>
+              <h3 class="mt-2 text-xl font-bold tracking-tight md:text-2xl">{project.data.title}</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-soft md:text-[0.95rem]">
+                {project.data.description}
+              </p>
+              <div class="mt-4 flex flex-wrap items-center gap-1.5">
+                {project.data.stack.slice(0, 5).map((tag) => (
+                  <span class="stack-tag">{tag}</span>
+                ))}
+                <span class="ml-auto inline-flex items-center gap-1.5 text-sm font-bold text-accent-deep">
+                  Read the case study
+                  <i class="bi bi-arrow-right transition-transform duration-200 group-hover:translate-x-1"></i>
+                </span>
+              </div>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <h2 id="archive" class="mt-16 scroll-mt-24 border-b border-ink/10 pb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-accent-deep">
+      // Archive — {archive.length} more systems
+    </h2>
+
+    <div class="filter-bar mt-6 flex flex-wrap gap-2.5" role="tablist" aria-label="Filter projects">
       <button class="chip active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all shadow-brutal-sm border-2 !border-ink bg-accent text-white" data-filter="all">All</button>
       <button class="chip active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all shadow-brutal-sm border-2 !border-ink" data-filter="corporate">Corporate</button>
       <button class="chip active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all shadow-brutal-sm border-2 !border-ink" data-filter="consulting">Consulting</button>
@@ -75,7 +130,7 @@ const projects = (await getCollection("projects")).sort((a, b) => {
 
     <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
       {
-        projects.map((project) => (
+        archive.map((project) => (
           <a
             href={`/projects/${project.id}`}
             class="card reveal group flex flex-col overflow-hidden rounded-2xl border-2 border-ink bg-paper shadow-brutal-sm transition-all duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-brutal-sm"

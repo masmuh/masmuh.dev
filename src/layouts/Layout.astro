@@ -17,7 +17,7 @@ const ogImageURL = new URL('/og-image.png', Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -50,7 +50,7 @@ const ogImageURL = new URL('/og-image.png', Astro.site);
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
 			rel="stylesheet"
 		/>
 
@@ -122,27 +122,65 @@ const ogImageURL = new URL('/og-image.png', Astro.site);
 			// SCROLL REVEAL (portfolio, project pages)
 			const reveals = document.querySelectorAll(".reveal");
 			if (reveals.length) {
-				reveals.forEach((el) => {
-					// threshold 0.1 (10% of element) is unreachable when the
-					// element is taller than ~10x the viewport (e.g. long case
-					// studies). Use threshold 0 so reveal always fires once any
-					// part of the element enters the viewport.
-					const observer = new IntersectionObserver(
-						(entries) => {
-							entries.forEach((entry) => {
-								if (entry.isIntersecting) {
-									setTimeout(
-										() => entry.target.classList.add("visible"),
-										60,
-									);
-									observer.unobserve(entry.target);
-								}
-							});
-						},
-						{ threshold: 0, rootMargin: "0px 0px -40px 0px" },
-					);
-					observer.observe(el);
-				});
+			  reveals.forEach((el) => {
+			    // threshold 0.1 (10% of element) is unreachable when the
+			    // element is taller than ~10x the viewport (e.g. long case
+			    // studies). Use threshold 0 so reveal always fires once any
+			    // part of the element enters the viewport.
+			    const observer = new IntersectionObserver(
+			      (entries) => {
+			        entries.forEach((entry) => {
+			          if (entry.isIntersecting) {
+			            setTimeout(
+			              () => entry.target.classList.add("visible"),
+			              60,
+			            );
+			            observer.unobserve(entry.target);
+			          }
+			        });
+			      },
+			      { threshold: 0, rootMargin: "0px 0px -40px 0px" },
+			    );
+			    observer.observe(el);
+			  });
+			}
+
+			// THEME TOGGLE
+			const themeToggle = document.getElementById("themeToggle");
+			const mobileThemeToggle = document.getElementById("mobileThemeToggle");
+
+			function applyTheme(theme) {
+			  document.documentElement.setAttribute("data-theme", theme);
+			  localStorage.setItem("theme", theme);
+			  updateThemeIcons(theme);
+			}
+
+			function updateThemeIcons(theme) {
+			  const isDark = theme === "dark";
+			  document.querySelectorAll(".sun-icon").forEach((icon) => {
+			    icon.style.display = isDark ? "block" : "none";
+			  });
+			  document.querySelectorAll(".moon-icon").forEach((icon) => {
+			    icon.style.display = isDark ? "none" : "block";
+			  });
+			}
+
+			function toggleTheme() {
+			  const current = document.documentElement.getAttribute("data-theme") || "light";
+			  const next = current === "dark" ? "light" : "dark";
+			  applyTheme(next);
+			}
+
+			themeToggle?.addEventListener("click", toggleTheme);
+			mobileThemeToggle?.addEventListener("click", toggleTheme);
+
+			// Initialize theme on load
+			const savedTheme = localStorage.getItem("theme");
+			if (savedTheme) {
+			  applyTheme(savedTheme);
+			} else {
+			  // Default to light (already set via data-theme="light" on html)
+			  updateThemeIcons("light");
 			}
 		</script>
 	</body>

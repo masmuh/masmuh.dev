@@ -7,6 +7,7 @@ type: "POS · Backend · Multi-tenant"
 description: "Full-featured multi-tenant Point of Sale system: PostgreSQL schema-per-tenant, modular monolith, auto-journal engine, dynamic approval workflows, PPN Coretax 2025 compliance, and 259 auto-documented API endpoints."
 stack: ["Laravel 13", "PHP", "PostgreSQL", "Modular Monolith", "Event-driven Architecture", "Swagger/OpenAPI", "Bruno"]
 icon: "🏪"
+metrics: ["259 API endpoints", "11 modules · schema-per-tenant"]
 thumbClass: "thumb-shell"
 image: ""
 ---

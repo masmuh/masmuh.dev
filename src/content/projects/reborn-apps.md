@@ -5,7 +5,7 @@ date: "January 2022"
 category: "consulting"
 type: "Enterprise Ecosystem · Anti-Counterfeiting · SaaS"
 description: "For MS Glow. 27+ service domains. Robust anti-counterfeiting verification. 40% operational overhead reduction. Resilient during Harbolnas peak traffic."
-stack: [".NET Core", "MongoDB", "Kubernetes", "Nginx", "Docker", "GitLab CI"]
+stack: [".NET Core", "MongoDB", "Nginx", "Docker", "GitLab CI"]
 icon: "🧴"
 thumbClass: "thumb-msglow"
 image: "/gallery/reborn-apps.webp"
@@ -39,7 +39,7 @@ image: "/gallery/reborn-apps.webp"
 *   **Security: Decoupled Configuration Layer**
     *   *Analysis*: Protecting database credentials across a distributed environment is critical for an enterprise ecosystem.
     *   *Decision*: Implemented an **Application-Level Cryptography Layer** that decrypts connection strings at runtime using a secure, non-persistent key strategy.
-    *   *Trade-off*: Slight impact on cold-start performance, but provided a robust defense against configuration exposure in Kubernetes environments.
+    *   *Trade-off*: Slight impact on cold-start performance, but provided a robust defense against configuration exposure in containerized environments.
 
 ### 4. Business Impact
 

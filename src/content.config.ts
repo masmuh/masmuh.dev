@@ -13,6 +13,7 @@ const projects = defineCollection({
     description: z.string(),
     stack: z.array(z.string()),
     icon: z.string(),
+    metrics: z.array(z.string()).optional(),
     thumbClass: z.string().optional(),
     image: z.string().optional(),
   }),

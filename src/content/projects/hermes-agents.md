@@ -7,6 +7,7 @@ type: "Test Automation · AI Agents"
 description: "AI-powered QA automation pipeline with two parallel strategies: deterministic test-case-based testing and project-scope automation. Integrated with GitLab — every issue tested end-to-end (UI + API 1:1), then auto-closed on pass or reopened with bug report on failure."
 stack: ["Node.js", "AI Agents", "LLM-driven", "GitLab API", "Playwright", "Automation"]
 icon: "🤖"
+metrics: ["UI + API 1:1 verification", "Hourly GitLab-driven QA"]
 thumbClass: "thumb-jobhunter"
 image: "/gallery/hermes-kanban-testcase.png"
 ---

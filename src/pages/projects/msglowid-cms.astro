@@ -33,10 +33,43 @@ import Footer from "../../components/Footer.astro";
       <span class="cs-stack-pill">JWT Auth</span>
       <span class="cs-stack-pill">AutoMapper</span>
       <span class="cs-stack-pill">Swagger</span>
-      <span class="cs-stack-pill">Docker + K8s</span>
-      <span class="cs-stack-pill">GitLab CI</span>
+      <span class="cs-stack-pill">Docker</span>
+      <span class="cs-stack-pill">Service Isolation</span>
     </div>
   </header>
+
+  <section class="cs-section">
+    <div class="cs-section-label">
+      <span class="cs-section-label-num">00</span>
+      <span class="cs-section-label-text">Scope &amp; Ownership</span>
+      <span class="cs-section-label-line"></span>
+    </div>
+    <div class="cs-scope-grid">
+      <div class="cs-scope-card my-scope">
+        <div class="cs-scope-header">
+          <span class="cs-scope-badge">Mine</span>
+          <span class="cs-scope-title">Backend &amp; API Design</span>
+        </div>
+        <ul class="cs-scope-list">
+          <li>CMS backend: product catalog, taxonomy (brand, classification, skin concern), banners, journal, FAQ, legal pages, and multi-language content.</li>
+          <li>Genuine checker API for QR-based product authentication, wired to the CDN asset pipeline.</li>
+          <li>Directory and member domain: clinic location search, area/geography database (province → village), member management.</li>
+          <li>API layer: JWT Bearer auth, AutoMapper DTO contracts, and Swagger documentation for 129+ endpoints.</li>
+        </ul>
+      </div>
+      <div class="cs-scope-card team-scope">
+        <div class="cs-scope-header">
+          <span class="cs-scope-badge">Team</span>
+          <span class="cs-scope-title">DevOps &amp; Frontend</span>
+        </div>
+        <ul class="cs-scope-list">
+          <li>DevOps: CI/CD pipeline, container deployment, and environment/namespace management.</li>
+          <li>Frontend: Nuxt.js public storefront and ASP.NET MVC administration panel.</li>
+          <li>Content Operations: editorial content, marketing assets, and campaign publishing.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <section class="cs-section">
     <div class="cs-section-label">
@@ -143,6 +176,24 @@ import Footer from "../../components/Footer.astro";
         </div>
       </div>
     </div>
+
+    <div class="cs-terminal">
+      <div class="cs-terminal-bar">
+        <span class="cs-term-dot r"></span>
+        <span class="cs-term-dot y"></span>
+        <span class="cs-term-dot g"></span>
+        <span class="cs-terminal-title">runtime-log — msglowid.cms.api (.NET 5)</span>
+      </div>
+      <div class="cs-terminal-body">
+        <div><span class="cs-term-prompt">cms@srv-app:~$</span> <span class="cs-term-cmd">dotnet MsGlow.CMS.Api.dll</span></div>
+        <div class="cs-term-dim">[11:15:02 INF] Loading AutoMapper profiles: 48 domain DTOs mapped</div>
+        <div class="cs-term-dim">[11:15:02 INF] Swagger UI mounted at /swagger/v1/swagger.json (129 operations documented)</div>
+        <div><span class="cs-term-ok">[OK]</span>   MongoDB connected: 39 collections, indexing verified</div>
+        <div class="cs-term-info">[HTTP] GET /api/v1/articles?category=skincare&amp;page=1 - 200 OK (duration: 14ms)</div>
+        <div class="cs-term-info">[HTTP] POST /api/v1/genuine/check - 200 OK (QR verified: true, duration: 22ms)</div>
+        <div><span class="cs-term-ok">[OK]</span>   CDN media cache purged for updated catalog item SKU-MS-2022</div>
+      </div>
+    </div>
   </section>
 
   <section class="cs-section">
@@ -166,7 +217,7 @@ import Footer from "../../components/Footer.astro";
           <tr><td class="cs-layer">Email</td><td class="cs-tech">MailKit + MimeKit</td></tr>
           <tr><td class="cs-layer">Mapping</td><td class="cs-tech">AutoMapper</td></tr>
           <tr><td class="cs-layer">Background Jobs</td><td class="cs-tech">.NET Worker Service</td></tr>
-          <tr><td class="cs-layer">Infrastructure</td><td class="cs-tech">Docker + Kubernetes (GKE) + GitLab CI</td></tr>
+          <tr><td class="cs-layer">Infrastructure Prep</td><td class="cs-tech">Docker Container Packaging (Platform managed by DevOps team)</td></tr>
         </tbody>
       </table>
     </div>

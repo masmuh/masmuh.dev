@@ -683,7 +683,135 @@
   opacity: 0.4;
 }
 
-/* ---------- Cursor ---------- */
+/* ---------- Scope / Ownership block ---------- */
+.cs-scope-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+@media (min-width: 768px) {
+  .cs-scope-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.cs-scope-card {
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+  border-radius: 1rem;
+  box-shadow: 3px 3px 0 0 rgba(23, 23, 23, 0.9);
+  padding: 1.5rem;
+}
+.cs-scope-card.my-scope {
+  border-left: 6px solid var(--cs-accent-deep);
+}
+.cs-scope-card.team-scope {
+  border-left: 6px solid var(--cs-amber);
+  background: var(--color-cloud);
+}
+.cs-scope-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.cs-scope-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+.cs-scope-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.cs-scope-card.my-scope .cs-scope-badge {
+  background: var(--cs-accent-soft);
+  color: var(--cs-accent-deep);
+}
+.cs-scope-card.team-scope .cs-scope-badge {
+  background: var(--cs-amber-soft);
+  color: var(--cs-amber);
+}
+.cs-scope-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.cs-scope-list li {
+  position: relative;
+  padding-left: 1.25rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+}
+.cs-scope-list li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 800;
+  color: var(--cs-accent-deep);
+}
+.cs-scope-card.team-scope .cs-scope-list li::before {
+  content: "•";
+  color: var(--cs-amber);
+}
+
+/* ---------- Terminal Execution Artifact ---------- */
+.cs-terminal {
+  background: #0d1117;
+  border: 2px solid var(--color-ink);
+  border-radius: 0.9rem;
+  box-shadow: 4px 4px 0 0 rgba(23, 23, 23, 0.9);
+  margin: 1.5rem 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+.cs-terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1rem;
+  background: #161b22;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.cs-term-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+}
+.cs-term-dot.r { background: #ff5f56; }
+.cs-term-dot.y { background: #ffbd2e; }
+.cs-term-dot.g { background: #27c93f; }
+.cs-terminal-title {
+  margin-left: 0.5rem;
+  font-size: 0.72rem;
+  color: #8b949e;
+  font-weight: 600;
+}
+.cs-terminal-body {
+  padding: 1.25rem;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: #c9d1d9;
+  overflow-x: auto;
+}
+.cs-term-prompt { color: #58a6ff; }
+.cs-term-cmd { color: #f0883e; font-weight: 700; }
+.cs-term-ok { color: #3fb950; font-weight: 700; }
+.cs-term-warn { color: #d29922; }
+.cs-term-info { color: #79c0ff; }
+.cs-term-dim { color: #8b949e; }
+
 .cs-cursor {
   display: inline-block;
   width: 0.5ch;

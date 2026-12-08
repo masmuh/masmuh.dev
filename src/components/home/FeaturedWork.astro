@@ -1,0 +1,67 @@
+---
+// Featured flagship case studies — curated 3-tier spine (Home -> 3 flagship -> Contact)
+import { getEntry } from "astro:content";
+
+const FLAGSHIPS = ["kano-pos", "hermes-agents", "cxoreport"];
+const projects = (await Promise.all(FLAGSHIPS.map((id) => getEntry("projects", id)))).filter(Boolean);
+---
+
+<section id="work" class="scroll-mt-24 bg-paper">
+  <div class="container-page py-16 md:py-24">
+    <div class="border-b border-ink/10 pb-8">
+      <div class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-accent-deep">
+        // Selected Work
+      </div>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight md:text-5xl">Flagship case studies</h2>
+      <p class="mt-3 max-w-lg text-[0.95rem] leading-relaxed text-ink-soft">
+        Three systems that show how I work end to end — architecture decisions, trade-offs,
+        and production outcomes. The full archive of 30 more projects lives in
+        <a href="/portfolio" class="font-semibold text-accent-deep underline underline-offset-2">the portfolio</a>.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6">
+      {
+        projects.map((project) => (
+          <a
+            href={`/projects/${project.id}`}
+            class="group grid grid-cols-1 overflow-hidden rounded-lg border border-ink/10 bg-bg-elevated shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg md:grid-cols-[220px_1fr]"
+          >
+            <div class="flex min-h-[120px] flex-col justify-between border-r border-ink/10 bg-bg-muted p-6 md:p-8">
+              <div class="text-4xl">{project.data.icon}</div>
+              <div class="mt-6 space-y-1.5">
+                {(project.data.metrics ?? []).map((metric) => (
+                  <div class="font-mono text-[0.7rem] font-bold uppercase tracking-[0.15em] text-ink-soft">
+                    {metric}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div class="flex flex-col p-6 md:p-8">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="font-mono text-[0.65rem] font-bold uppercase tracking-[0.15em] text-accent-deep">
+                  {project.data.type}
+                </span>
+                <span class="text-xs text-ink-mute">{project.data.client} · {project.data.date}</span>
+              </div>
+              <h3 class="mt-2 text-xl font-bold tracking-tight md:text-2xl">{project.data.title}</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-soft md:text-[0.95rem]">
+                {project.data.description}
+              </p>
+              <div class="mt-4 flex flex-wrap items-center gap-1.5">
+                {project.data.stack.slice(0, 5).map((tag) => (
+                  <span class="stack-tag">{tag}</span>
+                ))}
+                <span class="ml-auto inline-flex items-center gap-1.5 text-sm font-bold text-accent-deep">
+                  Read the case study
+                  <i class="bi bi-arrow-right transition-transform duration-200 group-hover:translate-x-1" />
+                </span>
+              </div>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
